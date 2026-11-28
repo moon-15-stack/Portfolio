@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Farzana.dev — Farzana Akter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Farzana<span>.dev</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Get In Touch</h1>
+      <p style="color:#94a3b8; margin-bottom:1.25rem;">
+        Location: Mirpur, Dhaka, Bangladesh | Email: munmunkhan67682@email.com | Phone: +880 1323479069 |
+        LinkedIn: <a href="https://www.linkedin.com/in/farzana-akter" target="_blank" style="color:#38bdf8;">Farzana Akter</a> |
+        GitHub: <a href="https://github.com/farzana@05" target="_blank" style="color:#818cf8;">farzana@05</a>
+      </p>
+
+      <form id="contactForm" onsubmit="return validateContact(event)">
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+          <label for="emailAddress">Email Address *</label>
+          <input type="email" id="emailAddress" name="emailAddress" required placeholder="you@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="inquiryTopic">Inquiry Topic *</label>
+          <select id="inquiryTopic" name="inquiryTopic" required>
+            <option value="">-- Select Inquiry Topic --</option>
+            <option value="Internship Opportunity">Internship Opportunity</option>
+            <option value="Web Development Project">Web Development Project</option>
+            <option value="Academic / Research Collaboration">Academic / Research Collaboration</option>
+            <option value="General Inquiry">General Inquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Preferred Contact Method *</label>
+          <input type="radio" name="contactMethod" value="Email" checked> Email &nbsp;&nbsp;
+          <input type="radio" name="contactMethod" value="Phone"> Phone &nbsp;&nbsp;
+          <input type="radio" name="contactMethod" value="LinkedIn"> LinkedIn
+        </div>
+
+        <div class="form-group">
+          <label>Areas of Interest</label>
+          <input type="checkbox" name="interests" value="Internship" checked> Internship &nbsp;&nbsp;
+          <input type="checkbox" name="interests" value="Web Project"> Web Project &nbsp;&nbsp;
+          <input type="checkbox" name="interests" value="Collaboration"> Collaboration
+        </div>
+
+        <div class="form-group">
+          <label for="messageText">Message *</label>
+          <textarea id="messageText" name="messageText" rows="4" required placeholder="Write your message..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+      <p id="formFeedback" style="margin-top:1rem; font-weight:600;"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Farzana Akter (Farzana.dev) | B.Sc. in CSE, Daffodil International University</p>
+  </footer>
+
+  <script>
+    function validateContact(event) {
+      event.preventDefault();
+      var name = document.getElementById('fullName').value.trim();
+      var email = document.getElementById('emailAddress').value.trim();
+      var topic = document.getElementById('inquiryTopic').value;
+      var msg = document.getElementById('messageText').value.trim();
+      var fb = document.getElementById('formFeedback');
+
+      if (!name || !email.includes('@') || !topic || !msg) {
+        fb.style.color = '#f87171';
+        fb.textContent = 'Please complete all required fields properly.';
+        return false;
+      }
+
+      fb.style.color = '#10b981';
+      fb.textContent = 'Thank you, ' + name + '! Your inquiry regarding "' + topic + '" has been sent.';
+      document.getElementById('contactForm').reset();
+      return true;
+    }
+  </script>
+</body>
+</html>

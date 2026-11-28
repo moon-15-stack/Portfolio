@@ -1,0 +1,77 @@
+/* Farzana.dev - 4-Page Dark Portfolio Stylesheet with Smooth Page Animations */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background-color: #050811;
+  color: #f8fafc;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+@keyframes pageFadeSlideUp {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+header {
+  background: rgba(11, 17, 32, 0.92);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  padding: 1rem 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo { font-size: 1.5rem; font-weight: 800; color: #ffffff; text-decoration: none; }
+.logo span { color: #38bdf8; }
+nav ul { list-style: none; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+nav a {
+  color: #94a3b8; text-decoration: none; font-weight: 600;
+  padding: 0.5rem 1rem; border-radius: 999px; transition: all 0.3s ease;
+}
+nav a:hover, nav a.active {
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  color: #050811;
+}
+.container {
+  max-width: 1080px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem;
+  animation: pageFadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 1.75rem;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+.hero { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between; }
+.hero-info { flex: 1 1 520px; }
+.hero-photo img {
+  width: 210px; height: 245px; object-fit: cover; object-position: top center;
+  border-radius: 18px; border: 3px solid #38bdf8;
+}
+h1, h2, h3 { color: #ffffff; margin-bottom: 0.75rem; }
+.accent { color: #38bdf8; }
+.btn {
+  display: inline-block; background: linear-gradient(90deg, #38bdf8, #818cf8);
+  color: #050811; font-weight: 700; padding: 0.75rem 1.5rem;
+  border-radius: 12px; text-decoration: none; border: none; cursor: pointer;
+}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { border: 1px solid #1e293b; padding: 0.9rem; text-align: left; }
+th { background: #0b1120; color: #38bdf8; }
+.form-group { margin-bottom: 1.15rem; }
+label { display: block; margin-bottom: 0.4rem; color: #94a3b8; font-weight: 600; }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%; padding: 0.75rem; border-radius: 10px;
+  border: 1px solid #334155; background: #050811; color: #f8fafc;
+}
+footer { text-align: center; padding: 1.5rem; border-top: 1px solid #1e293b; color: #94a3b8; margin-top: 3rem; }
